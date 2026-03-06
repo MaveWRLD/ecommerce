@@ -1,0 +1,6 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/migrations/01-initial-schema.sql
+  # Add future migrations here
+  # - include:
+  #     file: db/changelog/migrations/02-add-order-tables.yaml
