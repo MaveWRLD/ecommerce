@@ -135,23 +135,6 @@ mvn spring-boot:run
 
 ### Database Migrations
 
-Liquibase migrations are in `src/main/resources/db/changelog/`
-
-**Run migrations manually:**
-```bash
-mvn liquibase:update
-```
-
-**Rollback last changeset:**
-```bash
-mvn liquibase:rollback -Dliquibase.rollbackCount=1
-```
-
-**Generate changelog from JPA entities:**
-```bash
-mvn liquibase:diff
-```
-
 ## 🧪 Testing
 
 ### Run all tests
