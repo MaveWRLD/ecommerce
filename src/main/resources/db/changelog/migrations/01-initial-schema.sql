@@ -1,76 +1,156 @@
--- Changeset for creating users table
--- Author: ecommerce
-CREATE TABLE users (
-    id BIGSERIAL PRIMARY KEY,
-    first_name VARCHAR(100) NOT NULL,
-    last_name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL,
-    active BOOLEAN NOT NULL,
-    account_non_expired BOOLEAN NOT NULL,
-    account_non_locked BOOLEAN NOT NULL,
-    credentials_non_expired BOOLEAN NOT NULL,
-    enabled BOOLEAN NOT NULL,
-    created_at TIMESTAMP NOT NULL,
-    updated_at TIMESTAMP NOT NULL
+create table users
+(
+    id                      bigserial
+        primary key,
+    first_name              varchar(100) not null,
+    last_name               varchar(100) not null,
+    email                   varchar(255) not null
+        unique,
+    password                varchar(255) not null,
+    role                    varchar(20)  not null,
+    active                  boolean      not null,
+    account_non_expired     boolean      not null,
+    account_non_locked      boolean      not null,
+    credentials_non_expired boolean      not null,
+    enabled                 boolean      not null,
+    created_at              timestamp    not null,
+    updated_at              timestamp
 );
 
--- Create indexes for users table
-CREATE INDEX idx_users_email ON users(email);
-CREATE INDEX idx_users_role ON users(role);
+alter table users
+    owner to postgres;
 
--- Changeset for creating categories table
--- Author: ecommerce
-CREATE TABLE categories (
-    id BIGSERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL UNIQUE,
-    slug VARCHAR(100) NOT NULL UNIQUE,
-    description TEXT,
-    image_url VARCHAR(500),
-    parent_id BIGINT REFERENCES categories(id) ON DELETE SET NULL,
-    sort_order INTEGER NOT NULL,
-    active BOOLEAN NOT NULL,
-    created_at TIMESTAMP NOT NULL,
-    updated_at TIMESTAMP NOT NULL
+create index idx_users_email
+    on users (email);
+
+create index idx_users_role
+    on users (role);
+
+create table categories
+(
+    id          bigserial
+        primary key,
+    name        varchar(100) not null
+        unique,
+    slug        varchar(100)
+        unique,
+    description text,
+    image_url   varchar(500),
+    parent_id   bigint
+                             references categories
+                                 on delete set null,
+    active      boolean      not null,
+    created_at  timestamp    not null,
+    updated_at  timestamp
 );
 
--- Create indexes for categories table
-CREATE INDEX idx_categories_slug ON categories(slug);
-CREATE INDEX idx_categories_parent_id ON categories(parent_id);
-CREATE INDEX idx_categories_active ON categories(active);
+alter table categories
+    owner to postgres;
 
--- Changeset for creating products table
--- Author: ecommerce
-CREATE TABLE products (
-    id BIGSERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    slug VARCHAR(255) NOT NULL UNIQUE,
-    description TEXT,
-    short_description TEXT,
-    sku VARCHAR(100) NOT NULL UNIQUE,
-    price DECIMAL(10,2) NOT NULL,
-    compare_at_price DECIMAL(10,2),
-    cost_price DECIMAL(10,2),
-    weight DECIMAL(8,3),
-    length DECIMAL(8,3),
-    width DECIMAL(8,3),
-    height DECIMAL(8,3),
-    stock_quantity INTEGER NOT NULL,
-    low_stock_threshold INTEGER NOT NULL,
-    track_inventory BOOLEAN NOT NULL,
-    active BOOLEAN NOT NULL,
-    featured BOOLEAN NOT NULL,
-    category_id BIGINT NOT NULL REFERENCES categories(id) ON DELETE RESTRICT,
-    vendor_id BIGINT NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
-    created_at TIMESTAMP NOT NULL,
-    updated_at TIMESTAMP NOT NULL
+create index idx_categories_slug
+    on categories (slug);
+
+create index idx_categories_parent_id
+    on categories (parent_id);
+
+create index idx_categories_active
+    on categories (active);
+
+create table products
+(
+    id               bigserial
+        primary key,
+    name             varchar(255)   not null,
+    slug             varchar(255)
+        unique,
+    description      text,
+    sku              varchar(100)
+        unique,
+    price            numeric(10, 2) not null,
+    compare_at_price numeric(10, 2),
+    cost_price       numeric(10, 2),
+    stock_quantity   integer        not null,
+    track_inventory  boolean default true,
+    active           boolean default true,
+    featured         boolean default true,
+    category_id      bigint
+        references categories
+            on delete restrict,
+    vendor_id        bigint         not null
+        references users
+            on delete restrict,
+    created_at       timestamp      not null,
+    updated_at       timestamp
 );
 
--- Create indexes for products table
-CREATE INDEX idx_products_slug ON products(slug);
-CREATE INDEX idx_products_sku ON products(sku);
-CREATE INDEX idx_products_category_id ON products(category_id);
-CREATE INDEX idx_products_vendor_id ON products(vendor_id);
-CREATE INDEX idx_products_active ON products(active);
-CREATE INDEX idx_products_featured ON products(featured);
+alter table products
+    owner to postgres;
+
+create index idx_products_slug
+    on products (slug);
+
+create index idx_products_sku
+    on products (sku);
+
+create index idx_products_category_id
+    on products (category_id);
+
+create index idx_products_vendor_id
+    on products (vendor_id);
+
+create index idx_products_active
+    on products (active);
+
+create index idx_products_featured
+    on products (featured);
+
+create table addresses
+(
+    id            bigint generated by default as identity
+        constraint pk_addresses
+            primary key,
+    full_name     varchar(255) not null,
+    phone_number  varchar(255) not null,
+    address_line1 varchar(255) not null,
+    address_line2 varchar(255),
+    city          varchar(255) not null,
+    state         varchar(255) not null,
+    postal_code   varchar(255) not null,
+    country       varchar(255) not null,
+    type          varchar(255) not null,
+    is_default    boolean      not null,
+    user_id       bigint       not null
+        constraint fk_addresses_on_user
+            references users,
+    created_at    timestamp    not null,
+    updated_at    timestamp    not null
+);
+
+alter table addresses
+    owner to postgres;
+
+create table profiles
+(
+    id            bigint generated by default as identity
+        constraint pk_profiles
+            primary key,
+    first_name    varchar(255) not null,
+    last_name     varchar(255) not null,
+    phone_number  varchar(255)
+        constraint uc_profiles_phonenumber
+            unique,
+    date_of_birth date,
+    avatar_url    varchar(255),
+    gender        varchar(255),
+    user_id       bigint       not null
+        constraint uc_profiles_user
+            unique
+        constraint fk_profiles_on_user
+            references users,
+    created_at    timestamp    not null,
+    updated_at    timestamp    not null
+);
+
+alter table profiles
+    owner to postgres;
+
