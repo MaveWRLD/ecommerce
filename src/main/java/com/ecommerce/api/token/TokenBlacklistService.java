@@ -1,4 +1,4 @@
-package org.amalitech.token;
+package com.ecommerce.api.token;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;

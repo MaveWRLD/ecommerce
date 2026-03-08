@@ -1,4 +1,4 @@
-package org.amalitech.enums;
+package com.ecommerce.api.enums;
 
 public enum TokenType {
     ACCESS,

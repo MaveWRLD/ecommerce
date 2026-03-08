@@ -1,4 +1,4 @@
-package org.amalitech.token;
+package com.ecommerce.api.token;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
@@ -9,7 +9,8 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class JwtParser {
-    @Value("${spring.jwt.secret}")
+
+    @Value("${application.security.jwt.secret-key}")
     private String secretKey;
 
     public Jwt parseToken(String token) {

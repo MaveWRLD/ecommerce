@@ -1,4 +1,4 @@
-package org.amalitech.exception.entryPointErrors;
+package com.ecommerce.api.exception.entryPointErrors;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

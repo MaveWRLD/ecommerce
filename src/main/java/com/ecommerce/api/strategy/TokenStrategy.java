@@ -1,7 +1,8 @@
-package org.amalitech.strategy;
+package com.ecommerce.api.strategy;
 
-import org.amalitech.entities.User;
-import org.amalitech.token.Jwt;
+
+import com.ecommerce.api.model.User;
+import com.ecommerce.api.token.Jwt;
 
 public interface TokenStrategy {
     Jwt generateToken(User user);

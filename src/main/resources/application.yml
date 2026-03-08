@@ -123,15 +123,15 @@ management:
       show-details: when-authorized
       probes:
         enabled: true
-  metrics:
-    export:
-      prometheus:
-        enabled: true
   health:
     livenessstate:
       enabled: true
     readinessstate:
       enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
 
 logging:
   level:
@@ -179,75 +179,3 @@ springdoc:
     operations-sorter: method
     tags-sorter: alpha
   show-actuator: false
-
----
-# Development Profile
-spring:
-  config:
-    activate:
-      on-profile: dev
-    import: optional:file:.env[.properties]
-  
-  jpa:
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
-  
-  liquibase:
-    drop-first: false
-
-logging:
-  level:
-    com.ecommerce.api: DEBUG
-    org.springframework.web: DEBUG
-
----
-# Test Profile
-spring:
-  config:
-    activate:
-      on-profile: test
-  
-  datasource:
-    url: jdbc:h2:mem:testdb
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
-  
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
-    database-platform: org.hibernate.dialect.H2Dialect
-  
-  liquibase:
-    enabled: false
-  
-  kafka:
-    bootstrap-servers: ${spring.embedded.kafka.brokers}
-
----
-# Production Profile
-spring:
-  config:
-    activate:
-      on-profile: prod
-  
-  jpa:
-    show-sql: false
-    properties:
-      hibernate:
-        format_sql: false
-  
-  liquibase:
-    drop-first: false
-
-logging:
-  level:
-    com.ecommerce.api: WARN
-    org.springframework.web: WARN
-
-management:
-  endpoint:
-    health:
-      show-details: never

@@ -1,12 +1,10 @@
-package org.amalitech.service;
+package com.ecommerce.api.service;
 
-import org.amalitech.entities.Role;
-import org.amalitech.entities.User;
-import org.amalitech.repositories.UserRepository;
-import org.amalitech.service.RoleService;
-import org.amalitech.util.UserValidator;
-import org.amalitech.exception.ResourceNotFoundException;
-import org.amalitech.exception.ValidationException;
+
+import com.ecommerce.api.exception.ResourceNotFoundException;
+import com.ecommerce.api.model.User;
+import com.ecommerce.api.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -17,17 +15,11 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
-    private final RoleService roleService;
-
-    public UserService(PasswordEncoder passwordEncoder, UserRepository userRepository, RoleService roleService) {
-        this.passwordEncoder = passwordEncoder;
-        this.userRepository = userRepository;
-        this.roleService = roleService;
-    }
 
     @Transactional(readOnly = true, isolation = Isolation.READ_COMMITTED)
     public List<User> findAllUsers() {
@@ -41,8 +33,8 @@ public class UserService {
     }
 
     @Transactional(readOnly = true, isolation = Isolation.READ_COMMITTED)
-    public Optional<User> findByUsername(String username) {
-        return userRepository.findByUsername(username);
+    public Optional<User> findByEmail(String email) {
+        return userRepository.findByEmail(email);
     }
 
     @Transactional
@@ -56,57 +48,19 @@ public class UserService {
 
     @Transactional
     @PreAuthorize("@authorizationService.canAccessUser(#id)")
-    public User updateUser(int id, User updatedUser) {
+    public User updateUser(long id, User updatedUser) {
         User existing = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
-
-        if (updatedUser.getUsername() != null) {
-            existing.setUsername(updatedUser.getUsername());
-        }
-        if (updatedUser.getEmail() != null && !updatedUser.getEmail().equals(existing.getEmail())) {
-            if (userRepository.existsByEmail(updatedUser.getEmail())) {
-                throw new ValidationException("Email already in use");
-            }
-            existing.setEmail(updatedUser.getEmail());
-        }
-
-        if (updatedUser.getPassword() != null && !updatedUser.getPassword().isBlank()) {
-            existing.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
-        }
 
         return userRepository.save(existing);
     }
 
     @Transactional
     @PreAuthorize("@authorizationService.canAccessUser(#id)")
-    public void deleteUser(int id) {
+    public void deleteUser(Long id) {
         if (!userRepository.existsById(id)) {
             throw new ResourceNotFoundException("User not found with id: " + id);
         }
         userRepository.deleteById(id);
-    }
-
-    @Transactional(readOnly = true, isolation = Isolation.READ_COMMITTED)
-    public User authenticate(String username, String password) {
-        UserValidator.validateCredentials(username, password);
-
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with username: " + username));
-
-        if (!passwordEncoder.matches(password, user.getPassword())) {
-            throw new ValidationException("Invalid credentials");
-        }
-
-        return user;
-    }
-
-    @Transactional
-    public User promoteToWriter(String username) {
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with username: " + username));
-
-        Role writerRole = roleService.getRoleByName("writer");
-        user.getRoles().add(writerRole);
-        return userRepository.save(user);
     }
 }

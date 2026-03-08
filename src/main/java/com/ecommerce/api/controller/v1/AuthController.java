@@ -1,25 +1,25 @@
-package org.amalitech.controllers;
+package com.ecommerce.api.controller.v1;
 
+import com.ecommerce.api.doc.AuthApi;
+import com.ecommerce.api.dto.request.LoginRequest;
+import com.ecommerce.api.dto.response.JwtResponse;
+import com.ecommerce.api.enums.TokenType;
+import com.ecommerce.api.factories.TokenFactory;
+import com.ecommerce.api.model.User;
+import com.ecommerce.api.service.UserService;
+import com.ecommerce.api.token.Jwt;
+import com.ecommerce.api.token.JwtParser;
+import com.ecommerce.api.token.TokenBlacklistService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
-import org.amalitech.api.doc.AuthApi;
-import org.amalitech.dtos.JwtResponse;
-import org.amalitech.dtos.LoginRequest;
-import org.amalitech.entities.User;
-import org.amalitech.enums.TokenType;
-import org.amalitech.factories.TokenFactory;
-import org.amalitech.token.Jwt;
-import org.amalitech.token.JwtParser;
-import org.amalitech.service.UserService;
-import org.amalitech.token.TokenBlacklistService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/auth")
 public class AuthController implements AuthApi {
 
     private final AuthenticationManager authenticationManager;
@@ -44,12 +44,12 @@ public class AuthController implements AuthApi {
     ) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        request.getUsername(),
+                        request.getEmail(),
                         request.getPassword()
                 )
         );
 
-        User user = userService.findByUsername(request.getUsername()).orElseThrow();
+        User user = userService.findByEmail(request.getEmail()).orElseThrow();
 
         Jwt accessToken = tokenFactory.generateToken(TokenType.ACCESS, user);
 

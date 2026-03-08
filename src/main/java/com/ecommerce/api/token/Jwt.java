@@ -1,8 +1,8 @@
-package org.amalitech.token;
+package com.ecommerce.api.token;
 
+import com.ecommerce.api.enums.TokenType;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import org.amalitech.enums.TokenType;
 
 import javax.crypto.SecretKey;
 import java.time.Instant;

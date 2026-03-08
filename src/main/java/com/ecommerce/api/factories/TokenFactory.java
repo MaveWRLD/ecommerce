@@ -1,10 +1,11 @@
-package org.amalitech.factories;
+package com.ecommerce.api.factories;
 
-import org.amalitech.entities.User;
-import org.amalitech.enums.TokenType;
-import org.amalitech.strategy.AccessTokenStrategy;
-import org.amalitech.strategy.RefreshTokenStrategy;
-import org.amalitech.token.Jwt;
+
+import com.ecommerce.api.enums.TokenType;
+import com.ecommerce.api.model.User;
+import com.ecommerce.api.strategy.AccessTokenStrategy;
+import com.ecommerce.api.strategy.RefreshTokenStrategy;
+import com.ecommerce.api.token.Jwt;
 import org.springframework.stereotype.Service;
 
 @Service

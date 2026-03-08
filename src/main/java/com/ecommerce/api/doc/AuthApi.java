@@ -1,13 +1,13 @@
-package org.amalitech.api.doc;
+package com.ecommerce.api.doc;
 
+import com.ecommerce.api.dto.request.LoginRequest;
+import com.ecommerce.api.dto.response.JwtResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
-import org.amalitech.dtos.JwtResponse;
-import org.amalitech.dtos.LoginRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

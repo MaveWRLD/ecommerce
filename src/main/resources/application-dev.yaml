@@ -1,0 +1,20 @@
+# Development Profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+    import: optional:file:.env[.properties]
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    drop-first: false
+
+logging:
+  level:
+    com.ecommerce.api: DEBUG
+    org.springframework.web: DEBUG
