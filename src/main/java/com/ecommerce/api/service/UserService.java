@@ -47,7 +47,6 @@ public class UserService {
     }
 
     @Transactional
-    @PreAuthorize("@authorizationService.canAccessUser(#id)")
     public User updateUser(long id, User updatedUser) {
         User existing = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
@@ -56,7 +55,6 @@ public class UserService {
     }
 
     @Transactional
-    @PreAuthorize("@authorizationService.canAccessUser(#id)")
     public void deleteUser(Long id) {
         if (!userRepository.existsById(id)) {
             throw new ResourceNotFoundException("User not found with id: " + id);

@@ -79,7 +79,7 @@ public class SecurityConfig {
                                 "/v3/api-docs/**",
                                 "/login/**"
                         ).permitAll()
-                        .anyRequest().authenticated()
+                        .anyRequest().permitAll()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, AuthorizationFilter.class);
 

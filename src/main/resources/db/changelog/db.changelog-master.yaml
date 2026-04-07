@@ -1,6 +1,8 @@
 databaseChangeLog:
   - include:
       file: db/changelog/migrations/01-initial-schema.sql
-
   - include:
-      file: db/changelog/migrations/02-add-profiles-address.sql
+      file: db/changelog/migrations/02-create-cart-tables.sql
+  - include:
+      file: db/changelog/migrations/03-create-order-tables.sql
+  # Add future migrations here
