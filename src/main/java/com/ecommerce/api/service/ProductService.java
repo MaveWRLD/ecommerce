@@ -1,5 +1,13 @@
 package com.ecommerce.api.service;
 
+import java.time.Instant;
+
+import lombok.AllArgsConstructor;
+import org.apache.kafka.common.errors.ResourceNotFoundException;
+import org.checkerframework.checker.units.qual.A;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Service;
+
 import com.ecommerce.api.dto.request.CreateProductRequest;
 import com.ecommerce.api.elasticSearch.ProductElasticSearch.ProductDocument;
 import com.ecommerce.api.mapper.ProductMapper;
@@ -7,16 +15,11 @@ import com.ecommerce.api.model.Product;
 import com.ecommerce.api.repository.CategoryRepository;
 import com.ecommerce.api.repository.ProductRepository;
 import com.ecommerce.api.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
-import org.apache.kafka.common.errors.ResourceNotFoundException;
-import org.springframework.kafka.annotation.KafkaListener;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.stereotype.Service;
 
-import java.time.Instant;
+import lombok.RequiredArgsConstructor;
 
 @Service
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class ProductService {
 
     private final ProductMapper productMapper;
@@ -50,6 +53,12 @@ public class ProductService {
                 "save-product",
                 document.id().toString(),
                 document
+        );
+    }
+
+    public Product findProductById(Long productId) {
+        return productRepository.findById(productId).orElseThrow(
+                () -> new ResourceNotFoundException("Product not found")
         );
     }
 

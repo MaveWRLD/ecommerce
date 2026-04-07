@@ -13,7 +13,7 @@ import java.io.IOException;
 @RestController
 @RequestMapping("/v1/products")
 @RequiredArgsConstructor
-public class ProductContoller {
+public class ProductController {
 
     private final ProductService productService;
     private final ProductElasticSearchService productElasticSearchService;

@@ -1,21 +1,23 @@
 package com.ecommerce.api.service;
 
-import co.elastic.clients.elasticsearch.ElasticsearchClient;
-import co.elastic.clients.elasticsearch.core.SearchResponse;
-import co.elastic.clients.elasticsearch.core.search.Hit;
-import com.ecommerce.api.elasticSearch.ProductElasticSearch.ProductDocument;
-import com.ecommerce.api.elasticSearch.ProductElasticSearch.ProductElasticSearchRepository;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import java.io.IOException;
+
+import lombok.AllArgsConstructor;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
-import java.util.Objects;
+import com.ecommerce.api.elasticSearch.ProductElasticSearch.ProductDocument;
+import com.ecommerce.api.elasticSearch.ProductElasticSearch.ProductElasticSearchRepository;
+
+import co.elastic.clients.elasticsearch.ElasticsearchClient;
+import co.elastic.clients.elasticsearch.core.SearchResponse;
+import co.elastic.clients.elasticsearch.core.search.Hit;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class ProductElasticSearchService {
 
     private final ProductElasticSearchRepository productElasticSearchRepository;
