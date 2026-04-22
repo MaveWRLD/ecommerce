@@ -16,6 +16,5 @@ public record CreateProductRequest(
         @NotNull(message = "Product price cannot be empty") BigDecimal price,
         @NotNull(message = "Product stock quantity cannot be empty") Integer stockQuantity,
         @NotNull(message = "Product cost cannot be empty") BigDecimal costPrice,
-        @NotNull(message = "Product category cannot be empty") Long vendorId,
         Long categoryId
     ) implements Serializable {}

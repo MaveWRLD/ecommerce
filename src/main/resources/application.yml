@@ -164,12 +164,11 @@ application:
     allow-credentials: true
   
   cache:
-    names: products,categories,users,vendors
+    names: products,categories,users
     ttl:
       products: 3600
       categories: 7200
       users: 1800
-      vendors: 3600
 
 springdoc:
   api-docs:
