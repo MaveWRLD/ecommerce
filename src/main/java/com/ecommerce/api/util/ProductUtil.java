@@ -11,11 +11,6 @@ public class ProductUtil {
         if (!product.getActive()) {
             throw new ProductNotAvailableException(product.getId());
         }
-
-        if (product.getVendor() != null && !product.getVendor().getEnabled()) {
-            throw new ProductNotAvailableException(
-                    "Product vendor is not active for product: " + product.getId());
-        }
     }
 
     public static void validateStock(Product product, Integer requestedQuantity) {

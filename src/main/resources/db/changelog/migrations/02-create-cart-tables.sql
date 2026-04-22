@@ -1,7 +1,4 @@
--- =========================================
--- 01. CARTS TABLE
--- =========================================
-CREATE TABLE carts (
+CREATE TABLE IF NOT EXISTS carts (
     id UUID PRIMARY KEY,
     user_id BIGINT,
     date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -12,11 +9,10 @@ CREATE TABLE carts (
     ON DELETE SET NULL
 );
 
-CREATE INDEX idx_carts_user_id ON carts(user_id);
-CREATE INDEX idx_carts_date_created ON carts(date_created);
+CREATE INDEX IF NOT EXISTS idx_carts_user_id ON carts(user_id);
+CREATE INDEX IF NOT EXISTS idx_carts_date_created ON carts(date_created);
 
-
-CREATE TABLE cart_items (
+CREATE TABLE IF NOT EXISTS cart_items (
     id BIGSERIAL PRIMARY KEY,
     cart_id UUID NOT NULL,
     product_id BIGINT NOT NULL,
@@ -36,5 +32,5 @@ CONSTRAINT uk_cart_items_cart_product
 UNIQUE (cart_id, product_id)
 );
 
-CREATE INDEX idx_cart_items_cart_id ON cart_items(cart_id);
-CREATE INDEX idx_cart_items_product_id ON cart_items(product_id);
+CREATE INDEX IF NOT EXISTS idx_cart_items_cart_id ON cart_items(cart_id);
+CREATE INDEX IF NOT EXISTS idx_cart_items_product_id ON cart_items(product_id);

@@ -14,7 +14,6 @@ import com.ecommerce.api.mapper.ProductMapper;
 import com.ecommerce.api.model.Product;
 import com.ecommerce.api.repository.CategoryRepository;
 import com.ecommerce.api.repository.ProductRepository;
-import com.ecommerce.api.repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -25,20 +24,13 @@ public class ProductService {
     private final ProductMapper productMapper;
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
-    private final UserRepository userRepository;
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
 
     public void saveProduct(CreateProductRequest request) {
 
-        var user = userRepository.findById(request.vendorId()).orElseThrow(
-                () -> new ResourceNotFoundException("Vendor not found")
-        );
-
         Product product = productMapper.toEntity(request);
         product.setCreatedAt(Instant.now());
-
-        product.setVendor(user);
 
         if (request.categoryId() != null) {
             var category = categoryRepository.findById(request.categoryId()).orElse(null);
