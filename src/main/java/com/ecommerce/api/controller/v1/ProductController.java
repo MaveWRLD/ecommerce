@@ -1,14 +1,13 @@
 package com.ecommerce.api.controller.v1;
 
 import com.ecommerce.api.dto.request.CreateProductRequest;
-import com.ecommerce.api.elasticSearch.ProductElasticSearch.ProductDocument;
-import com.ecommerce.api.service.ProductElasticSearchService;
+import com.ecommerce.api.dto.response.ProductDto;
 import com.ecommerce.api.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.io.IOException;
+import java.util.List;
 
 @RestController
 @RequestMapping("/v1/products")
@@ -16,8 +15,6 @@ import java.io.IOException;
 public class ProductController {
 
     private final ProductService productService;
-    private final ProductElasticSearchService productElasticSearchService;
-
 
     @PostMapping
     public ResponseEntity<Void> createProduct(@RequestBody CreateProductRequest request) {
@@ -26,25 +23,22 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<Iterable<ProductDocument>> getAllProducts(
+    public ResponseEntity<List<ProductDto>> getAllProducts(
             @RequestParam(required = false) Long categoryId
-    ) throws IOException {
-        var products = productElasticSearchService.getProducts(categoryId);
-        return ResponseEntity.ok(products);
+    ) {
+        return ResponseEntity.ok(productService.getAllProducts(categoryId));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductDocument> getProductDetails(@PathVariable Long id) {
-        var product = productElasticSearchService.getProductById(id);
-        return ResponseEntity.ok(product);
+    public ResponseEntity<ProductDto> getProductDetails(@PathVariable Long id) {
+        return ResponseEntity.ok(productService.getProductById(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProductDocument> updateProduct(
+    public ResponseEntity<ProductDto> updateProduct(
             @PathVariable Long id,
             @RequestBody CreateProductRequest request) {
-        var updatedProduct = productService.updateProduct(id, request);
-        return ResponseEntity.ok(updatedProduct);
+        return ResponseEntity.ok(productService.updateProduct(id, request));
     }
 
     @DeleteMapping("/{id}")

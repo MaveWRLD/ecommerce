@@ -18,3 +18,4 @@ logging:
   level:
     com.ecommerce.api: DEBUG
     org.springframework.web: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

@@ -16,7 +16,6 @@ import java.util.UUID;
 import com.ecommerce.api.util.ProductUtil;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,7 +26,6 @@ public class CartService {
 
   private final CartRepository cartRepository;
   private final ProductService productService;
-  private final KafkaTemplate<String, Object> kafkaTemplate;
   private final CartItemMapper cartItemMapper;
   private final CartMapper cartMapper;
 
@@ -37,12 +35,6 @@ public class CartService {
 
     cart = cartRepository.save(cart);
     log.info("Created new cart with id: {}", cart.getId());
-
-    kafkaTemplate.send(
-            "save-cart",
-            cart.getId().toString(),
-            cart
-    );
 
     return cartMapper.toDto(cart);
   }
