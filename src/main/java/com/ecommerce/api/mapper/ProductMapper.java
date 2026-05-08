@@ -1,7 +1,7 @@
 package com.ecommerce.api.mapper;
 
 import com.ecommerce.api.dto.request.CreateProductRequest;
-import com.ecommerce.api.elasticSearch.ProductElasticSearch.ProductDocument;
+import com.ecommerce.api.dto.response.ProductDto;
 import com.ecommerce.api.model.Product;
 import org.mapstruct.*;
 
@@ -15,5 +15,5 @@ public interface ProductMapper {
 
     @Mapping(source = "category.id", target = "categoryId")
     @Mapping(source = "category.name", target = "categoryName")
-    ProductDocument toDocument(Product product);
+    ProductDto toDto(Product product);
 }

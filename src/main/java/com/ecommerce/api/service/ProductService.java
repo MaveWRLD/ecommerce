@@ -1,22 +1,23 @@
 package com.ecommerce.api.service;
 
 import java.time.Instant;
+import java.util.List;
 
 import lombok.AllArgsConstructor;
-import org.apache.kafka.common.errors.ResourceNotFoundException;
-import org.checkerframework.checker.units.qual.A;
-import org.springframework.kafka.core.KafkaTemplate;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.ecommerce.api.dto.request.CreateProductRequest;
-import com.ecommerce.api.elasticSearch.ProductElasticSearch.ProductDocument;
+import com.ecommerce.api.dto.response.ProductDto;
+import com.ecommerce.api.exception.ResourceNotFoundException;
 import com.ecommerce.api.mapper.ProductMapper;
 import com.ecommerce.api.model.Product;
 import com.ecommerce.api.repository.CategoryRepository;
 import com.ecommerce.api.repository.ProductRepository;
 
-import lombok.RequiredArgsConstructor;
-
+@Slf4j
 @Service
 @AllArgsConstructor
 public class ProductService {
@@ -24,11 +25,9 @@ public class ProductService {
     private final ProductMapper productMapper;
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
-    private final KafkaTemplate<String, Object> kafkaTemplate;
 
-
+    @Transactional
     public void saveProduct(CreateProductRequest request) {
-
         Product product = productMapper.toEntity(request);
         product.setCreatedAt(Instant.now());
 
@@ -37,27 +36,34 @@ public class ProductService {
             product.setCategory(category);
         }
 
-        var saved = productRepository.save(product);
+        productRepository.save(product);
+    }
 
-        var document = productMapper.toDocument(saved);
+    public List<ProductDto> getAllProducts(Long categoryId) {
+        List<Product> products = categoryId != null
+                ? productRepository.findByCategoryId(categoryId, Pageable.unpaged()).getContent()
+                : productRepository.findAll();
+        return products.stream().map(productMapper::toDto).toList();
+    }
 
-        kafkaTemplate.send(
-                "save-product",
-                document.id().toString(),
-                document
+    public ProductDto getProductById(Long id) {
+        return productMapper.toDto(
+                productRepository.findById(id).orElseThrow(
+                        () -> new ResourceNotFoundException("Product", "id", id)
+                )
         );
     }
 
     public Product findProductById(Long productId) {
         return productRepository.findById(productId).orElseThrow(
-                () -> new ResourceNotFoundException("Product not found")
+                () -> new ResourceNotFoundException("Product", "id", productId)
         );
     }
 
-    public ProductDocument updateProduct(Long id, CreateProductRequest request) {
-
+    @Transactional
+    public ProductDto updateProduct(Long id, CreateProductRequest request) {
         var product = productRepository.findById(id).orElseThrow(
-                () -> new ResourceNotFoundException("Product not found")
+                () -> new ResourceNotFoundException("Product", "id", id)
         );
 
         if (request.categoryId() != null) {
@@ -68,10 +74,7 @@ public class ProductService {
         var updatedProduct = productMapper.partialUpdate(request, product);
         updatedProduct.setUpdatedAt(Instant.now());
 
-        var document = productMapper.toDocument(updatedProduct);
-        kafkaTemplate.send("save-product", productMapper.toDocument(updatedProduct));
-
-        return document;
+        return productMapper.toDto(productRepository.save(updatedProduct));
     }
 
     public void deleteProduct(Long id) {
