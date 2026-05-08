@@ -3,7 +3,7 @@ package com.ecommerce.api.service;
 import com.ecommerce.api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 
-import org.apache.kafka.common.errors.ResourceNotFoundException;
+import com.ecommerce.api.exception.ResourceNotFoundException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;

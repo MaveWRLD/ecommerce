@@ -1,8 +1,7 @@
-package com.ecommerce.api.strategy;
+package com.ecommerce.api.security.token;
 
 
 import com.ecommerce.api.model.User;
-import com.ecommerce.api.token.Jwt;
 
 public interface TokenStrategy {
     Jwt generateToken(User user);

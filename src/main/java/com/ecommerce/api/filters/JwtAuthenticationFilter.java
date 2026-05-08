@@ -1,8 +1,8 @@
 package com.ecommerce.api.filters;
 
 import com.ecommerce.api.enums.TokenType;
-import com.ecommerce.api.token.JwtParser;
-import com.ecommerce.api.token.TokenBlacklistService;
+import com.ecommerce.api.security.token.JwtParser;
+import com.ecommerce.api.security.token.TokenBlacklistService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,4 +1,4 @@
-package com.ecommerce.api.token;
+package com.ecommerce.api.security.token;
 
 import com.ecommerce.api.enums.TokenType;
 import io.jsonwebtoken.Claims;

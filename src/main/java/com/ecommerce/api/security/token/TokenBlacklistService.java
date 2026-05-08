@@ -1,4 +1,4 @@
-package com.ecommerce.api.token;
+package com.ecommerce.api.security.token;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;

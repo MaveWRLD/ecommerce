@@ -1,4 +1,4 @@
-package com.ecommerce.api.token;
+package com.ecommerce.api.security.token;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
